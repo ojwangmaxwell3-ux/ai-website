@@ -1,0 +1,8 @@
+flask
+openai
+python-dotenv
+scikit-learn
+numpy
+pandas
+joblib
+gunicorn

@@ -1,0 +1,171 @@
+    <!-- ===== CHATBOT ===== -->
+    <div id="chatbot-toggle" onclick="toggleChatbot()" style="
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: linear-gradient(135deg, #00c6ff, #0072ff);
+        color: #fff;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(0, 114, 255, 0.5);
+        z-index: 1000;
+        transition: 0.3s;
+    ">
+        💬
+    </div>
+
+    <div id="chatbot-window" style="
+        position: fixed;
+        bottom: 100px;
+        right: 30px;
+        width: 350px;
+        max-width: 90%;
+        background: #12122a;
+        border-radius: 16px;
+        border: 1px solid #1a1a3e;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+        z-index: 1000;
+        display: none;
+        flex-direction: column;
+        overflow: hidden;
+    ">
+        <!-- Chat Header -->
+        <div style="
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        ">
+            <span style="font-weight: bold; color: #fff;">🤖 AI Assistant</span>
+            <span onclick="toggleChatbot()" style="cursor: pointer; color: #fff; font-size: 1.2rem;">✕</span>
+        </div>
+
+        <!-- Chat Messages -->
+        <div id="chat-messages" style="
+            padding: 1rem;
+            height: 350px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        ">
+            <div style="
+                background: #0a0a1a;
+                padding: 0.8rem;
+                border-radius: 12px;
+                border-bottom-left-radius: 4px;
+                color: #aaa;
+                max-width: 85%;
+                align-self: flex-start;
+            ">
+                👋 Hello! I'm your AI assistant. How can I help you today?
+            </div>
+        </div>
+
+        <!-- Chat Input -->
+        <div style="display: flex; padding: 0.8rem; border-top: 1px solid #1a1a3e; background: #0a0a1a;">
+            <input type="text" id="chat-input" placeholder="Ask me anything..." style="
+                flex: 1;
+                padding: 0.7rem;
+                border-radius: 8px;
+                border: 1px solid #1a1a3e;
+                background: #12122a;
+                color: #fff;
+                outline: none;
+            " onkeypress="if(event.key === 'Enter') sendMessage()">
+            <button onclick="sendMessage()" style="
+                background: linear-gradient(135deg, #00c6ff, #0072ff);
+                color: #fff;
+                border: none;
+                padding: 0.7rem 1.2rem;
+                border-radius: 8px;
+                margin-left: 0.5rem;
+                cursor: pointer;
+            ">Send</button>
+        </div>
+    </div>
+
+    <!-- ===== CHATBOT JAVASCRIPT ===== -->
+    <script>
+        function toggleChatbot() {
+            const window = document.getElementById('chatbot-window');
+            if (window.style.display === 'none' || window.style.display === '') {
+                window.style.display = 'flex';
+            } else {
+                window.style.display = 'none';
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            if (!message) return;
+
+            const messagesDiv = document.getElementById('chat-messages');
+
+            // Add user message
+            const userMsg = document.createElement('div');
+            userMsg.style.cssText = `
+                background: #0072ff;
+                padding: 0.8rem;
+                border-radius: 12px;
+                border-bottom-right-radius: 4px;
+                color: #fff;
+                max-width: 85%;
+                align-self: flex-end;
+            `;
+            userMsg.textContent = message;
+            messagesDiv.appendChild(userMsg);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+            input.value = '';
+
+            // Simulate bot response (rule-based)
+            setTimeout(() => {
+                const botMsg = document.createElement('div');
+                botMsg.style.cssText = `
+                    background: #0a0a1a;
+                    padding: 0.8rem;
+                    border-radius: 12px;
+                    border-bottom-left-radius: 4px;
+                    color: #aaa;
+                    max-width: 85%;
+                    align-self: flex-start;
+                `;
+                botMsg.textContent = getBotResponse(message.toLowerCase());
+                messagesDiv.appendChild(botMsg);
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }, 500);
+        }
+
+        function getBotResponse(message) {
+            const responses = {
+                'hello': 'Hello! How can I help you with your AI needs?',
+                'hi': 'Hi there! What brings you to AI Consulting Co.?',
+                'services': 'We offer AI Strategy, ML Models, LLM Solutions, Software Development, Website Development, Data Analysis, MLOps, and more! Check our Services page.',
+                'price': 'Our pricing starts at $800 for a Starter package. We also have Business ($2,000), Full Service ($4,500), and Enterprise (custom) plans.',
+                'contact': 'You can reach us at ojwangmaxwell3@gmail.com or call +254710221246. We respond within 24 hours.',
+                'demo': 'Yes! Check out our Live Demos page to see our ML models in action.',
+                'about': 'We are an AI consulting firm founded in 2021. Our mission is to democratize AI for businesses across Africa.',
+                'help': 'Sure! Let me know what you need help with — I can assist with pricing, services, demos, or contact information.',
+                'thank': 'You\'re welcome! Feel free to reach out anytime.',
+                'default': 'Great question! Please visit our Services page or contact us directly at ojwangmaxwell3@gmail.com for more details.'
+            };
+
+            for (const [key, response] of Object.entries(responses)) {
+                if (message.includes(key)) {
+                    return response;
+                }
+            }
+            return responses['default'];
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section style="padding: 4rem 2rem; max-width: 1200px; margin: 0 auto;">
+    <h1 style="font-size: 2.5rem; text-align: center; margin-bottom: 0.5rem;">
+        📝 <span class="gradient-text">Insights & Blog</span>
+    </h1>
+    <p style="text-align: center; color: #aaa; margin-bottom: 3rem; max-width: 700px; margin-left: auto; margin-right: auto;">
+        Latest articles, case studies, and white papers on AI, data science, and innovation.
+    </p>
+
+    <!-- ===== SEARCH BAR ===== -->
+    <div style="max-width: 600px; margin: 0 auto 2rem;">
+        <div style="display: flex; background: #12122a; border-radius: 50px; border: 1px solid #1a1a3e; overflow: hidden;">
+            <input type="text" placeholder="Search articles..." style="flex: 1; padding: 0.8rem 1.5rem; border: none; background: transparent; color: #fff; outline: none;">
+            <button style="background: #0072ff; color: #fff; border: none; padding: 0.8rem 1.5rem; cursor: pointer; font-weight: bold;">
+                🔍 Search
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== FEATURED ARTICLE ===== -->
+    <div style="background: linear-gradient(135deg, #12122a, #1a1a3e); border-radius: 12px; padding: 2rem; margin-bottom: 3rem; border: 2px solid #0072ff;">
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; align-items: center;">
+            <div>
+                <span style="background: #0072ff; color: #fff; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem;">🌟 Featured</span>
+                <h2 style="font-size: 2rem; margin: 0.5rem 0; color: #fff;">How AI is Transforming Healthcare in Africa</h2>
+                <p style="color: #aaa; margin-bottom: 1rem; line-height: 1.6;">
+                    Exploring how machine learning and predictive analytics are revolutionizing 
+                    healthcare delivery, diagnostics, and patient outcomes across the continent. 
+                    From early disease detection to personalized treatment plans, AI is saving lives.
+                </p>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap; color: #888; font-size: 0.9rem;">
+                    <span>📅 June 17, 2026</span>
+                    <span>⏱️ 5 min read</span>
+                    <span>🏷️ Healthcare, AI, Innovation</span>
+                    <span>👤 By Maxwell Ojwang</span>
+                </div>
+                <a href="#" style="display: inline-block; margin-top: 1rem; color: #00c6ff; text-decoration: none; font-weight: bold;">
+                    Read Full Article →
+                </a>
+            </div>
+            <div style="text-align: center; font-size: 6rem;">🏥</div>
+        </div>
+    </div>
+
+    <!-- ===== CATEGORY FILTERS ===== -->
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem;">
+        <button style="background: #0072ff; color: #fff; padding: 0.5rem 1.5rem; border: none; border-radius: 50px; cursor: pointer; font-weight: bold;">All</button>
+        <button style="background: #1a1a3e; color: #aaa; padding: 0.5rem 1.5rem; border: none; border-radius: 50px; cursor: pointer;">Case Studies</button>
+        <button style="background: #1a1a3e; color: #aaa; padding: 0.5rem 1.5rem; border: none; border-radius: 50px; cursor: pointer;">AI Strategy</button>
+        <button style="background: #1a1a3e; color: #aaa; padding: 0.5rem 1.5rem; border: none; border-radius: 50px; cursor: pointer;">ML & Deep Learning</button>
+        <button style="background: #1a1a3e; color: #aaa; padding: 0.5rem 1.5rem; border: none; border-radius: 50px; cursor: pointer;">Ethics & Governance</button>
+        <button style="background: #1a1a3e; color: #aaa; padding: 0.5rem 1.5rem; border: none; border-radius: 50px; cursor: pointer;">LLMs & Generative AI</button>
+        <button style="background: #1a1a3e; color: #aaa; padding: 0.5rem 1.5rem; border: none; border-radius: 50px; cursor: pointer;">Data Engineering</button>
+        <button style="background: #1a1a3e; color: #aaa; padding: 0.5rem 1.5rem; border: none; border-radius: 50px; cursor: pointer;">MLOps</button>
+    </div>
+
+    <!-- ===== ARTICLE GRID ===== -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem;">
+
+        <!-- Article 1 -->
+        <div class="card" style="display: flex; flex-direction: column;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">📊</div>
+            <h3 style="color: #00c6ff; margin-bottom: 0.5rem;">Building a Data Strategy for Startups</h3>
+            <p style="color: #aaa; flex-grow: 1; line-height: 1.6;">
+                A comprehensive guide to building a data-driven culture and infrastructure 
+                for early-stage companies looking to leverage AI. Learn how to collect, store, 
+                and analyze data effectively.
+            </p>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; color: #666; font-size: 0.8rem; margin-top: 1rem;">
+                <span>📅 May 25, 2026</span>
+                <span>⏱️ 4 min read</span>
+                <span>🏷️ Data Strategy</span>
+            </div>
+            <a href="#" style="color: #00c6ff; text-decoration: none; font-weight: bold; margin-top: 0.5rem;">Read More →</a>
+        </div>
+
+        <!-- Article 2 -->
+        <div class="card" style="display: flex; flex-direction: column;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🤖</div>
+            <h3 style="color: #00c6ff; margin-bottom: 0.5rem;">LLM Fine-Tuning: A Practical Guide</h3>
+            <p style="color: #aaa; flex-grow: 1; line-height: 1.6;">
+                Learn how to fine-tune Large Language Models for domain-specific tasks, 
+                with practical examples and best practices. Includes code samples and 
+                deployment strategies.
+            </p>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; color: #666; font-size: 0.8rem; margin-top: 1rem;">
+                <span>📅 May 10, 2026</span>
+                <span>⏱️ 6 min read</span>
+                <span>🏷️ LLMs, Generative AI</span>
+            </div>
+            <a href="#" style="color: #00c6ff; text-decoration: none; font-weight: bold; margin-top: 0.5rem;">Read More →</a>
+        </div>
+
+        <!-- Article 3 -->
+        <div class="card" style="display: flex; flex-direction: column;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">💰</div>
+            <h3 style="color: #00c6ff; margin-bottom: 0.5rem;">AI in Finance: Fraud Detection Case Study</h3>
+            <p style="color: #aaa; flex-grow: 1; line-height: 1.6;">
+                How a financial institution reduced fraud by 40% using machine learning 
+                and anomaly detection algorithms. Learn about the architecture, data pipeline, 
+                and deployment challenges.
+            </p>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; color: #666; font-size: 0.8rem; margin-top: 1rem;">
+                <span>📅 April 28, 2026</span>
+                <span>⏱️ 7 min read</span>
+                <span>🏷️ Case Study, Finance</span>
+            </div>
+            <a href="#" style="color: #00c6ff; text-decoration: none; font-weight: bold; margin-top: 0.5rem;">Read More →</a>
+        </div>
+
+        <!-- Article 4 -->
+        <div class="card" style="display: flex; flex-direction: column;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🌾</div>
+            <h3 style="color: #00c6ff; margin-bottom: 0.5rem;">Precision Agriculture: AI for Farmers</h3>
+            <p style="color: #aaa; flex-grow: 1; line-height: 1.6;">
+                How AI-powered crop yield prediction and precision farming are helping 
+                farmers increase productivity and sustainability. Real-world results from 
+                pilot programs in Kenya.
+            </p>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; color: #666; font-size: 0.8rem; margin-top: 1rem;">
+                <span>📅 April 12, 2026</span>
+                <span>⏱️ 5 min read</span>
+                <span>🏷️ Agriculture, Sustainability</span>
+            </div>
+            <a href="#" style="color: #00c6ff; text-decoration: none; font-weight: bold; margin-top: 0.5rem;">Read More →</a>
+        </div>
+
+        <!-- Article 5 -->
+        <div class="card" style="display: flex; flex-direction: column;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">⚖️</div>
+            <h3 style="color: #00c6ff; margin-bottom: 0.5rem;">Ethical AI: Bias Detection & Mitigation</h3>
+            <p style="color: #aaa; flex-grow: 1; line-height: 1.6;">
+                A deep dive into identifying and mitigating bias in AI systems, 
+                with practical frameworks and tools. Learn how to build fair and 
+                transparent AI models.
+            </p>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; color: #666; font-size: 0.8rem; margin-top: 1rem;">
+                <span>📅 March 20, 2026</span>
+                <span>⏱️ 8 min read</span>
+                <span>🏷️ Ethics, Governance</span>
+            </div>
+            <a href="#" style="color: #00c6ff; text-decoration: none; font-weight: bold; margin-top: 0.5rem;">Read More →</a>
+        </div>
+
+        <!-- Article 6 -->
+        <div class="card" style="display: flex; flex-direction: column;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🚀</div>
+            <h3 style="color: #00c6ff; margin-bottom: 0.5rem;">MLOps: Deploying Models at Scale</h3>
+            <p style="color: #aaa; flex-grow: 1; line-height: 1.6;">
+                Best practices for deploying, monitoring, and scaling machine learning 
+                models in production environments. Includes CI/CD pipelines, monitoring 
+                tools, and cost optimization.
+            </p>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; color: #666; font-size: 0.8rem; margin-top: 1rem;">
+                <span>📅 March 5, 2026</span>
+                <span>⏱️ 6 min read</span>
+                <span>🏷️ MLOps, Deployment</span>
+            </div>
+            <a href="#" style="color: #00c6ff; text-decoration: none; font-weight: bold; margin-top: 0.5rem;">Read More →</a>
+        </div>
+
+        <!-- Article 7 -->
+        <div class="card" style="display: flex; flex-direction: column;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🌍</div>
+            <h3 style="color: #00c6ff; margin-bottom: 0.5rem;">Climate AI: Forecasting Renewable Energy</h3>
+            <p style="color: #aaa; flex-grow: 1; line-height: 1.6;">
+                How AI is helping predict renewable energy output, optimize grid operations, 
+                and reduce carbon emissions. Case studies from solar and wind farms.
+            </p>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; color: #666; font-size: 0.8rem; margin-top: 1rem;">
+                <span>📅 February 15, 2026</span>
+                <span>⏱️ 5 min read</span>
+                <span>🏷️ Climate, Energy</span>
+            </div>
+            <a href="#" style="color: #00c6ff; text-decoration: none; font-weight: bold; margin-top: 0.5rem;">Read More →</a>
+        </div>
+
+        <!-- Article 8 -->
+        <div class="card" style="display: flex; flex-direction: column;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">📦</div>
+            <h3 style="color: #00c6ff; margin-bottom: 0.5rem;">Data Engineering for AI Success</h3>
+            <p style="color: #aaa; flex-grow: 1; line-height: 1.6;">
+                Why data quality is the foundation of AI success. Best practices for building 
+                robust data pipelines and ensuring data quality at scale.
+            </p>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; color: #666; font-size: 0.8rem; margin-top: 1rem;">
+                <span>📅 January 28, 2026</span>
+                <span>⏱️ 4 min read</span>
+                <span>🏷️ Data Engineering</span>
+            </div>
+            <a href="#" style="color: #00c6ff; text-decoration: none; font-weight: bold; margin-top: 0.5rem;">Read More →</a>
+        </div>
+
+        <!-- Article 9 -->
+        <div class="card" style="display: flex; flex-direction: column;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🛍️</div>
+            <h3 style="color: #00c6ff; margin-bottom: 0.5rem;">AI in Retail: Personalization at Scale</h3>
+            <p style="color: #aaa; flex-grow: 1; line-height: 1.6;">
+                How retailers are using AI to deliver personalized shopping experiences, 
+                optimize pricing, and forecast demand with unprecedented accuracy.
+            </p>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; color: #666; font-size: 0.8rem; margin-top: 1rem;">
+                <span>📅 January 10, 2026</span>
+                <span>⏱️ 5 min read</span>
+                <span>🏷️ Retail, Personalization</span>
+            </div>
+            <a href="#" style="color: #00c6ff; text-decoration: none; font-weight: bold; margin-top: 0.5rem;">Read More →</a>
+        </div>
+
+    </div>
+
+    <!-- ===== PAGINATION ===== -->
+    <div style="display: flex; justify-content: center; gap: 0.5rem; margin-top: 3rem;">
+        <button style="background: #1a1a3e; color: #aaa; padding: 0.5rem 1rem; border: none; border-radius: 8px; cursor: pointer;">Previous</button>
+        <button style="background: #0072ff; color: #fff; padding: 0.5rem 1rem; border: none; border-radius: 8px; cursor: pointer;">1</button>
+        <button style="background: #1a1a3e; color: #aaa; padding: 0.5rem 1rem; border: none; border-radius: 8px; cursor: pointer;">2</button>
+        <button style="background: #1a1a3e; color: #aaa; padding: 0.5rem 1rem; border: none; border-radius: 8px; cursor: pointer;">3</button>
+        <button style="background: #1a1a3e; color: #aaa; padding: 0.5rem 1rem; border: none; border-radius: 8px; cursor: pointer;">Next</button>
+    </div>
+
+    <!-- ===== NEWSLETTER SIGNUP ===== -->
+    <div style="text-align: center; margin-top: 3rem; padding: 3rem; background: linear-gradient(135deg, #12122a, #1a1a3e); border-radius: 12px; border: 2px solid #0072ff;">
+        <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">📬 Stay Updated</h2>
+        <p style="color: #aaa; margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto;">
+            Subscribe to our newsletter for the latest insights, articles, and AI trends delivered to your inbox.
+        </p>
+        <form style="display: flex; max-width: 500px; margin: 0 auto; gap: 0.5rem; flex-wrap: wrap; justify-content: center;">
+            <input type="email" placeholder="Your email address" style="flex: 1; padding: 0.8rem 1.5rem; border-radius: 50px; border: 1px solid #1a1a3e; background: #0a0a1a; color: #fff; min-width: 200px;">
+            <button type="submit" class="btn btn-primary" style="padding: 0.8rem 2rem;">Subscribe</button>
+        </form>
+        <p style="color: #666; font-size: 0.8rem; margin-top: 1rem;">We respect your privacy. Unsubscribe anytime.</p>
+    </div>
+
+    <!-- ===== CTA: WhatsApp ===== -->
+    <div style="text-align: center; margin-top: 2rem;">
+        <p style="color: #aaa; margin-bottom: 1rem;">Have questions about our insights? Let's chat!</p>
+        <a href="https://wa.me/254710221246" target="_blank" class="btn btn-whatsapp" style="padding: 1rem 2.5rem; display: inline-block;">
+            💬 Chat with us on WhatsApp
+        </a>
+    </div>
+</section>
+{% endblock %}

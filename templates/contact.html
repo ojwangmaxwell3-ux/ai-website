@@ -1,0 +1,258 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section style="padding: 4rem 2rem; max-width: 1200px; margin: 0 auto;">
+    <h1 style="font-size: 2.5rem; text-align: center; margin-bottom: 0.5rem;">
+        📬 <span class="gradient-text">Get in Touch</span>
+    </h1>
+    <p style="text-align: center; color: #aaa; margin-bottom: 3rem; max-width: 700px; margin-left: auto; margin-right: auto;">
+        Let's discuss how AI can transform your business. We'd love to hear from you!
+    </p>
+
+    <!-- ===== CONTACT GRID ===== -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;">
+
+        <!-- ===== LEFT: CONTACT FORM ===== -->
+        <div style="background: #12122a; padding: 2.5rem; border-radius: 12px; border: 1px solid #1a1a3e;">
+            <h3 style="color: #00c6ff; margin-bottom: 0.5rem;">📧 Send Us a Message</h3>
+            <p style="color: #888; font-size: 0.9rem; margin-bottom: 1.5rem;">Fill in the form and we'll get back to you within 24 hours.</p>
+
+            <!-- Success Message -->
+            {% if success %}
+            <div style="background: #0a3a1a; padding: 1rem; border-radius: 8px; border: 1px solid #00c6ff; margin-bottom: 1.5rem;">
+                <p style="color: #00c6ff;">✅ {{ success }}</p>
+            </div>
+            {% endif %}
+
+            <!-- Error Message -->
+            {% if error %}
+            <div style="background: #3a0a0a; padding: 1rem; border-radius: 8px; border: 1px solid #ff4444; margin-bottom: 1.5rem;">
+                <p style="color: #ff4444;">❌ {{ error }}</p>
+            </div>
+            {% endif %}
+
+            <form method="POST" action="/contact">
+                <div style="margin-bottom: 1.2rem;">
+                    <label style="color: #ccc; display: block; margin-bottom: 0.4rem; font-weight: bold;">Full Name *</label>
+                    <input type="text" name="name" required placeholder="e.g., John Doe" style="
+                        width: 100%; 
+                        padding: 0.8rem; 
+                        border-radius: 8px; 
+                        border: 1px solid #1a1a3e; 
+                        background: #0a0a1a; 
+                        color: #fff; 
+                        transition: 0.3s;
+                        font-size: 1rem;
+                    ">
+                </div>
+                <div style="margin-bottom: 1.2rem;">
+                    <label style="color: #ccc; display: block; margin-bottom: 0.4rem; font-weight: bold;">Email Address *</label>
+                    <input type="email" name="email" required placeholder="e.g., you@example.com" style="
+                        width: 100%; 
+                        padding: 0.8rem; 
+                        border-radius: 8px; 
+                        border: 1px solid #1a1a3e; 
+                        background: #0a0a1a; 
+                        color: #fff; 
+                        transition: 0.3s;
+                        font-size: 1rem;
+                    ">
+                </div>
+                <div style="margin-bottom: 1.2rem;">
+                    <label style="color: #ccc; display: block; margin-bottom: 0.4rem; font-weight: bold;">Phone Number</label>
+                    <input type="tel" name="phone" placeholder="+254710221246" style="
+                        width: 100%; 
+                        padding: 0.8rem; 
+                        border-radius: 8px; 
+                        border: 1px solid #1a1a3e; 
+                        background: #0a0a1a; 
+                        color: #fff; 
+                        transition: 0.3s;
+                        font-size: 1rem;
+                    ">
+                </div>
+                <div style="margin-bottom: 1.2rem;">
+                    <label style="color: #ccc; display: block; margin-bottom: 0.4rem; font-weight: bold;">Subject</label>
+                    <input type="text" name="subject" placeholder="e.g., AI Consultation" style="
+                        width: 100%; 
+                        padding: 0.8rem; 
+                        border-radius: 8px; 
+                        border: 1px solid #1a1a3e; 
+                        background: #0a0a1a; 
+                        color: #fff; 
+                        transition: 0.3s;
+                        font-size: 1rem;
+                    ">
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="color: #ccc; display: block; margin-bottom: 0.4rem; font-weight: bold;">Message *</label>
+                    <textarea name="message" required placeholder="Tell us about your project, challenges, or goals..." rows="5" style="
+                        width: 100%; 
+                        padding: 0.8rem; 
+                        border-radius: 8px; 
+                        border: 1px solid #1a1a3e; 
+                        background: #0a0a1a; 
+                        color: #fff; 
+                        resize: vertical; 
+                        transition: 0.3s;
+                        font-size: 1rem;
+                        font-family: inherit;
+                    "></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem; text-align: center;">
+                    🚀 Send Message
+                </button>
+            </form>
+
+            <!-- WhatsApp Alternative -->
+            <div style="text-align: center; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #1a1a3e;">
+                <p style="color: #888; font-size: 0.9rem;">Prefer instant messaging?</p>
+                <a href="https://wa.me/254710221246" target="_blank" class="btn btn-whatsapp" style="padding: 0.8rem 2rem; display: inline-block;">
+                    💬 Chat on WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <!-- ===== RIGHT: CONTACT INFORMATION ===== -->
+        <div>
+
+            <!-- Contact Details -->
+            <div style="background: #12122a; padding: 2rem; border-radius: 12px; border: 1px solid #1a1a3e; margin-bottom: 1.5rem;">
+                <h3 style="color: #00c6ff; margin-bottom: 1.5rem;">📞 Contact Information</h3>
+                
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem;">
+                    <div style="font-size: 1.5rem;">📧</div>
+                    <div>
+                        <p style="color: #888; font-size: 0.8rem;">Email</p>
+                        <p style="color: #fff; font-weight: bold;">ojwangmaxwell3@gmail.com</p>
+                    </div>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem;">
+                    <div style="font-size: 1.5rem;">📧</div>
+                    <div>
+                        <p style="color: #888; font-size: 0.8rem;">Alternate Email</p>
+                        <p style="color: #fff; font-weight: bold;">jsamora217@gmail.com</p>
+                    </div>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem;">
+                    <div style="font-size: 1.5rem;">📞</div>
+                    <div>
+                        <p style="color: #888; font-size: 0.8rem;">Phone</p>
+                        <p style="color: #fff; font-weight: bold;">+254710221246</p>
+                    </div>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem;">
+                    <div style="font-size: 1.5rem;">💬</div>
+                    <div>
+                        <p style="color: #888; font-size: 0.8rem;">WhatsApp</p>
+                        <p style="color: #fff; font-weight: bold;">+254710221246</p>
+                    </div>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div style="font-size: 1.5rem;">🌍</div>
+                    <div>
+                        <p style="color: #888; font-size: 0.8rem;">Location</p>
+                        <p style="color: #fff; font-weight: bold;">Nairobi, Kenya</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Business Hours -->
+            <div style="background: #12122a; padding: 2rem; border-radius: 12px; border: 1px solid #1a1a3e; margin-bottom: 1.5rem;">
+                <h3 style="color: #00c6ff; margin-bottom: 1.5rem;">⏰ Business Hours</h3>
+                <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #1a1a3e;">
+                    <span style="color: #aaa;">Monday - Friday</span>
+                    <span style="color: #fff;">8:00 AM - 6:00 PM</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #1a1a3e;">
+                    <span style="color: #aaa;">Saturday</span>
+                    <span style="color: #fff;">9:00 AM - 2:00 PM</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 0.5rem 0;">
+                    <span style="color: #aaa;">Sunday</span>
+                    <span style="color: #fff;">Closed</span>
+                </div>
+                <p style="color: #666; font-size: 0.85rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #1a1a3e;">
+                    ⏱️ Response time: Within 24 hours
+                </p>
+            </div>
+
+            <!-- Book a Consultation -->
+            <div style="background: #12122a; padding: 2rem; border-radius: 12px; border: 1px solid #1a1a3e; margin-bottom: 1.5rem;">
+                <h3 style="color: #00c6ff; margin-bottom: 0.5rem;">📅 Book a Consultation</h3>
+                <p style="color: #aaa; font-size: 0.95rem; margin-bottom: 1.5rem;">
+                    Schedule a 30-minute discovery call to discuss your AI needs, challenges, and opportunities.
+                </p>
+                <a href="https://wa.me/254710221246" target="_blank" class="btn btn-primary" style="width: 100%; text-align: center; padding: 0.8rem;">
+                    📅 Book a Call
+                </a>
+            </div>
+
+            <!-- Social Connect -->
+            <div style="background: #12122a; padding: 2rem; border-radius: 12px; border: 1px solid #1a1a3e;">
+                <h3 style="color: #00c6ff; margin-bottom: 1rem;">🌐 Connect With Us</h3>
+                <p style="color: #888; font-size: 0.9rem; margin-bottom: 1rem;">Follow us for AI insights, updates, and industry trends.</p>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <a href="https://facebook.com/yourpage" target="_blank" style="background: #0a0a1a; padding: 0.8rem 1.2rem; border-radius: 8px; border: 1px solid #1a1a3e; color: #1877F2; text-decoration: none; transition: 0.3s;">📘 Facebook</a>
+                    <a href="https://x.com/yourhandle" target="_blank" style="background: #0a0a1a; padding: 0.8rem 1.2rem; border-radius: 8px; border: 1px solid #1a1a3e; color: #fff; text-decoration: none; transition: 0.3s;">🐦 X</a>
+                    <a href="https://linkedin.com/company/yourcompany" target="_blank" style="background: #0a0a1a; padding: 0.8rem 1.2rem; border-radius: 8px; border: 1px solid #1a1a3e; color: #0A66C2; text-decoration: none; transition: 0.3s;">🔗 LinkedIn</a>
+                    <a href="https://youtube.com/yourchannel" target="_blank" style="background: #0a0a1a; padding: 0.8rem 1.2rem; border-radius: 8px; border: 1px solid #1a1a3e; color: #FF0000; text-decoration: none; transition: 0.3s;">📺 YouTube</a>
+                    <a href="https://github.com/yourusername" target="_blank" style="background: #0a0a1a; padding: 0.8rem 1.2rem; border-radius: 8px; border: 1px solid #1a1a3e; color: #fff; text-decoration: none; transition: 0.3s;">🐙 GitHub</a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ===== MAP / LOCATION SECTION ===== -->
+    <div style="margin-top: 3rem; padding: 2rem; background: #12122a; border-radius: 12px; border: 1px solid #1a1a3e; text-align: center;">
+        <h3 style="color: #00c6ff; margin-bottom: 0.5rem;">📍 Our Location</h3>
+        <p style="color: #aaa; margin-bottom: 1.5rem;">We serve clients across Africa and globally.</p>
+        <div style="background: #0a0a1a; padding: 2rem; border-radius: 8px; border: 1px solid #1a1a3e;">
+            <p style="color: #888; font-size: 1.2rem;">🌍 Nairobi, Kenya</p>
+            <p style="color: #666; font-size: 0.9rem; margin-top: 0.5rem;">Serving clients worldwide remotely</p>
+            <div style="margin-top: 1.5rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="https://wa.me/254710221246" target="_blank" class="btn btn-whatsapp" style="padding: 0.8rem 2rem;">
+                    💬 Reach Us on WhatsApp
+                </a>
+                <a href="https://facebook.com/yourpage" target="_blank" class="btn btn-primary" style="padding: 0.8rem 2rem; background: #1877F2;">
+                    📘 Facebook
+                </a>
+                <a href="https://x.com/yourhandle" target="_blank" class="btn btn-primary" style="padding: 0.8rem 2rem; background: #000000;">
+                    🐦 X
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FAQ SECTION ===== -->
+    <div style="margin-top: 3rem; padding: 2rem; background: #12122a; border-radius: 12px; border: 1px solid #1a1a3e;">
+        <h3 style="color: #00c6ff; text-align: center; margin-bottom: 1.5rem;">❓ Frequently Asked Questions</h3>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+            <div>
+                <h4 style="color: #fff; font-size: 1rem; margin-bottom: 0.3rem;">How quickly do you respond?</h4>
+                <p style="color: #aaa; font-size: 0.9rem;">We respond within 24 hours, often sooner.</p>
+            </div>
+            <div>
+                <h4 style="color: #fff; font-size: 1rem; margin-bottom: 0.3rem;">Do you offer free consultations?</h4>
+                <p style="color: #aaa; font-size: 0.9rem;">Yes! We offer a 30-minute discovery call to understand your needs.</p>
+            </div>
+            <div>
+                <h4 style="color: #fff; font-size: 1rem; margin-bottom: 0.3rem;">What services do you offer?</h4>
+                <p style="color: #aaa; font-size: 0.9rem;">AI Strategy, ML Models, LLMs, Software Development, Website Development, Data Analysis, MLOps, and more.</p>
+            </div>
+            <div>
+                <h4 style="color: #fff; font-size: 1rem; margin-bottom: 0.3rem;">Do you work with clients outside Kenya?</h4>
+                <p style="color: #aaa; font-size: 0.9rem;">Absolutely! We serve clients across Africa and globally.</p>
+            </div>
+        </div>
+    </div>
+
+</section>
+{% endblock %}

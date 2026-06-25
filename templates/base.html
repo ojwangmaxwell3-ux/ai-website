@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Consulting Co.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #0a0a1a;
+            color: #fff;
+            padding-top: 70px;
+        }
+        a {
+            text-decoration: none;
+            color: #00c6ff;
+        }
+        a:hover {
+            color: #0072ff;
+        }
+        
+        /* Navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: rgba(10, 10, 26, 0.95);
+            border-bottom: 1px solid #1a1a3e;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 999;
+            backdrop-filter: blur(10px);
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        .logo span {
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .logo .white-text {
+            color: #fff;
+            -webkit-text-fill-color: #fff;
+            font-weight: 300;
+        }
+        .nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+        .nav-links a:hover {
+            color: #00c6ff;
+        }
+        .nav-cta {
+            background: #0072ff;
+            color: #fff !important;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+        }
+        .nav-cta:hover {
+            background: #005fdd;
+        }
+        
+        /* Footer */
+        footer {
+            background: #12122a;
+            padding: 3rem 5%;
+            margin-top: 3rem;
+            border-top: 1px solid #1a1a3e;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .footer-grid h4 {
+            color: #00c6ff;
+            margin-bottom: 1rem;
+        }
+        .footer-grid p,
+        .footer-grid a {
+            color: #aaa;
+            display: block;
+            margin: 0.5rem 0;
+            text-decoration: none;
+        }
+        .footer-grid a:hover {
+            color: #00c6ff;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #1a1a3e;
+            color: #666;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-primary {
+            background: #0072ff;
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: #005fdd;
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            border: 2px solid #00c6ff;
+            color: #00c6ff;
+            background: transparent;
+        }
+        .btn-outline:hover {
+            background: #00c6ff;
+            color: #0a0a1a;
+            transform: translateY(-2px);
+        }
+        .btn-whatsapp {
+            background: #25D366;
+            color: #fff;
+            border: none;
+        }
+        .btn-whatsapp:hover {
+            background: #1da851;
+            transform: translateY(-2px);
+        }
+        
+        /* Utilities */
+        .gradient-text {
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: #aaa;
+            margin-bottom: 3rem;
+        }
+        .card {
+            background: #12122a;
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid #1a1a3e;
+            transition: 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #0072ff;
+        }
+        
+        /* Mobile */
+        @media (max-width: 768px) {
+            .nav-links a {
+                margin-left: 1rem;
+                font-size: 0.8rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .floating-buttons {
+                bottom: 20px;
+                right: 20px;
+                gap: 10px;
+            }
+            .floating-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="navbar">
+        <div class="logo">
+            <span>AI</span>
+            <span class="white-text">Consulting</span>
+            <span>Co.</span>
+        </div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/services">Services</a>
+            <a href="/industries">Industries</a>
+            <a href="/advisors">Advisors</a>
+            <a href="/insights">Insights</a>
+            <a href="/demos">Demos</a>
+            <a href="/about">About</a>
+            <a href="/contact" class="nav-cta">Contact</a>
+        </div>
+    </nav>
+
+    <!-- ===== PAGE CONTENT ===== -->
+    {% block content %}{% endblock %}
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h4>AI Consulting Co.</h4>
+                <p>Turning data into decisions.</p>
+                <p>📧 ojwangmaxwell3@gmail.com</p>
+                <p>📞 +254710221246</p>
+                <p>💬 <a href="https://wa.me/254710221246" target="_blank" style="color: #25D366;">Chat on WhatsApp</a></p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <a href="/services">Services</a>
+                <a href="/about">About</a>
+                <a href="/contact">Contact</a>
+            </div>
+            <div>
+                <h4>Industries</h4>
+                <a href="/industries">Healthcare</a>
+                <a href="/industries">Finance</a>
+                <a href="/industries">Agriculture</a>
+                <a href="/industries">Climate</a>
+            </div>
+            <div>
+                <h4>Follow Us</h4>
+                <a href="https://facebook.com/yourpage" target="_blank" style="color: #1877F2;">📘 Facebook</a>
+                <a href="https://x.com/yourhandle" target="_blank" style="color: #ffffff;">🐦 X (Twitter)</a>
+                <a href="https://linkedin.com/company/yourcompany" target="_blank" style="color: #0A66C2;">🔗 LinkedIn</a>
+                <a href="https://youtube.com/yourchannel" target="_blank" style="color: #FF0000;">📺 YouTube</a>
+                <a href="https://github.com/yourusername" target="_blank" style="color: #ffffff;">🐙 GitHub</a>
+            </div>
+            <div>
+                <h4>Contact Us</h4>
+                <a href="mailto:ojwangmaxwell3@gmail.com">ojwangmaxwell3@gmail.com</a>
+                <a href="mailto:jsamora217@gmail.com">jsamora217@gmail.com</a>
+                <a href="tel:+254710221246">+254710221246</a>
+                <a href="https://wa.me/254710221246" target="_blank" style="color: #25D366;">💬 WhatsApp</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AI Consulting Co. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ===== FLOATING WHATSAPP BUTTON ===== -->
+    <a href="https://wa.me/254710221246" target="_blank" 
+       style="
+           position: fixed;
+           bottom: 100px;
+           right: 30px;
+           background: #25D366;
+           color: #fff;
+           width: 60px;
+           height: 60px;
+           border-radius: 50%;
+           display: flex;
+           align-items: center;
+           justify-content: center;
+           font-size: 2.2rem;
+           cursor: pointer;
+           box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+           z-index: 1001;
+           transition: 0.3s;
+           text-decoration: none;
+       "
+       onmouseover="this.style.transform='scale(1.1)'"
+       onmouseout="this.style.transform='scale(1)'"
+    >
+        💬
+    </a>
+
+    <!-- ===== AI CHATBOT ===== -->
+    <div id="chatbot-toggle" onclick="toggleChatbot()" style="
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: linear-gradient(135deg, #00c6ff, #0072ff);
+        color: #fff;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(0, 114, 255, 0.5);
+        z-index: 1000;
+        transition: 0.3s;
+    ">
+        🤖
+    </div>
+
+    <div id="chatbot-window" style="
+        position: fixed;
+        bottom: 100px;
+        right: 100px;
+        width: 350px;
+        max-width: 90%;
+        background: #12122a;
+        border-radius: 16px;
+        border: 1px solid #1a1a3e;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+        z-index: 1000;
+        display: none;
+        flex-direction: column;
+        overflow: hidden;
+    ">
+        <!-- Chat Header -->
+        <div style="
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        ">
+            <span style="font-weight: bold; color: #fff;">🤖 AI Assistant</span>
+            <span onclick="toggleChatbot()" style="cursor: pointer; color: #fff; font-size: 1.2rem;">✕</span>
+        </div>
+
+        <!-- Chat Messages -->
+        <div id="chat-messages" style="
+            padding: 1rem;
+            height: 350px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        ">
+            <div style="
+                background: #0a0a1a;
+                padding: 0.8rem;
+                border-radius: 12px;
+                border-bottom-left-radius: 4px;
+                color: #aaa;
+                max-width: 85%;
+                align-self: flex-start;
+            ">
+                👋 Hello! I'm your AI assistant. Ask me about our services, pricing, or anything else!
+            </div>
+        </div>
+
+        <!-- Chat Input -->
+        <div style="display: flex; padding: 0.8rem; border-top: 1px solid #1a1a3e; background: #0a0a1a;">
+            <input type="text" id="chat-input" placeholder="Ask me anything..." style="
+                flex: 1;
+                padding: 0.7rem;
+                border-radius: 8px;
+                border: 1px solid #1a1a3e;
+                background: #12122a;
+                color: #fff;
+                outline: none;
+            " onkeypress="if(event.key === 'Enter') sendMessage()">
+            <button onclick="sendMessage()" style="
+                background: linear-gradient(135deg, #00c6ff, #0072ff);
+                color: #fff;
+                border: none;
+                padding: 0.7rem 1.2rem;
+                border-radius: 8px;
+                margin-left: 0.5rem;
+                cursor: pointer;
+            ">Send</button>
+        </div>
+    </div>
+
+    <!-- ===== CHATBOT JAVASCRIPT (RULE-BASED - 100% FREE) ===== -->
+    <script>
+        function toggleChatbot() {
+            const window = document.getElementById('chatbot-window');
+            if (window.style.display === 'none' || window.style.display === '') {
+                window.style.display = 'flex';
+            } else {
+                window.style.display = 'none';
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            if (!message) return;
+
+            const messagesDiv = document.getElementById('chat-messages');
+
+            // Add user message
+            const userMsg = document.createElement('div');
+            userMsg.style.cssText = `
+                background: #0072ff;
+                padding: 0.8rem;
+                border-radius: 12px;
+                border-bottom-right-radius: 4px;
+                color: #fff;
+                max-width: 85%;
+                align-self: flex-end;
+            `;
+            userMsg.textContent = message;
+            messagesDiv.appendChild(userMsg);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+            input.value = '';
+
+            // Show typing indicator
+            const typingMsg = document.createElement('div');
+            typingMsg.id = 'typing-indicator';
+            typingMsg.style.cssText = `
+                background: #0a0a1a;
+                padding: 0.8rem;
+                border-radius: 12px;
+                border-bottom-left-radius: 4px;
+                color: #888;
+                max-width: 85%;
+                align-self: flex-start;
+            `;
+            typingMsg.textContent = 'AI is typing...';
+            messagesDiv.appendChild(typingMsg);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+            // Get bot response instantly (no API call needed!)
+            setTimeout(() => {
+                const typing = document.getElementById('typing-indicator');
+                if (typing) typing.remove();
+
+                const botMsg = document.createElement('div');
+                botMsg.style.cssText = `
+                    background: #0a0a1a;
+                    padding: 0.8rem;
+                    border-radius: 12px;
+                    border-bottom-left-radius: 4px;
+                    color: #aaa;
+                    max-width: 85%;
+                    align-self: flex-start;
+                `;
+                botMsg.textContent = getBotResponse(message);
+                messagesDiv.appendChild(botMsg);
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+                input.disabled = false;
+                input.focus();
+            }, 800);
+        }
+
+        // ===== RULE-BASED RESPONSES (100% FREE) =====
+        function getBotResponse(message) {
+            const msg = message.toLowerCase();
+
+            // Greetings
+            if (msg.includes('hello') || msg.includes('hi') || msg.includes('hey')) {
+                return "👋 Hello! I'm your AI assistant. Ask me about our services, pricing, or anything else!";
+            }
+
+            // Services
+            if (msg.includes('services') || msg.includes('offer') || msg.includes('do you do')) {
+                return "We offer AI Strategy, Machine Learning, LLM Solutions, Software Development, Website Development, Data Analysis, MLOps, AI Ethics, and Cloud Infrastructure.";
+            }
+
+            // Pricing
+            if (msg.includes('price') || msg.includes('cost') || msg.includes('how much') || msg.includes('pricing')) {
+                return "💰 Our pricing plans:\n• Starter: $800\n• Business: $2,000\n• Full Service: $4,500+\n• Enterprise: Custom\n\nContact us for a personalized quote!";
+            }
+
+            // Contact
+            if (msg.includes('email') || msg.includes('contact') || msg.includes('phone') || msg.includes('reach')) {
+                return "📧 Email: ojwangmaxwell3@gmail.com\n📞 Phone: +254710221246\n💬 WhatsApp: +254710221246\n\nWe respond within 24 hours!";
+            }
+
+            // WhatsApp
+            if (msg.includes('whatsapp') || msg.includes('chat')) {
+                return "💬 Yes! You can reach us on WhatsApp at +254710221246. Click the green button at the bottom of the screen to chat instantly!";
+            }
+
+            // Demos
+            if (msg.includes('demo') || msg.includes('try') || msg.includes('test')) {
+                return "🧪 We have 6 interactive demos: Iris Classifier, Sales Forecasting, Healthcare Risk Predictor, Agriculture Yield Predictor, Climate Trend Analyzer, and Customer Churn Predictor. Check out our Demos page!";
+            }
+
+            // About
+            if (msg.includes('about') || msg.includes('company') || msg.includes('founded')) {
+                return "AI Consulting Co. was founded in 2021 by Maxwell Ojwang. We're an AI consulting firm based in Nairobi, Kenya, serving clients across Africa and globally.";
+            }
+
+            // Industries
+            if (msg.includes('industry') || msg.includes('sector') || msg.includes('field')) {
+                return "We serve 8 industries: Healthcare, Finance, Agriculture, Retail, Climate & Energy, Manufacturing, Logistics, and Education. Each has tailored AI solutions!";
+            }
+
+            // Advisors / Team
+            if (msg.includes('advisor') || msg.includes('team') || msg.includes('expert') || msg.includes('founder')) {
+                return "👨‍💻 Our founder is Maxwell Ojwang, a data scientist with 5+ years of experience. We also have 8 advisory board members including AI researchers, FinTech experts, and MLOps specialists.";
+            }
+
+            // Location
+            if (msg.includes('location') || msg.includes('where') || msg.includes('office') || msg.includes('kenya')) {
+                return "🌍 We're based in Nairobi, Kenya, but we serve clients worldwide remotely. We work across Africa, Europe, North America, and Asia!";
+            }
+
+            // Thanks
+            if (msg.includes('thank') || msg.includes('thanks')) {
+                return "You're welcome! 🎉 Feel free to reach out anytime. We're here to help with your AI needs.";
+            }
+
+            // Anything else — default response
+            return "🤔 That's a great question! For more details, please email us at ojwangmaxwell3@gmail.com or call +254710221246. We'd love to help!";
+        }
+    </script>
+
+</body>
+</html>
